@@ -126,7 +126,8 @@ void cmd_append(char *args){
 }
 
 void cmd_change(char *args){
-    lines[current_line-1] = args;
+    free(lines[current_line - 1]);
+    lines[current_line - 1] = strdup(args);
 }
 
 void cmd_write(char *args){}
