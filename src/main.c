@@ -56,8 +56,28 @@ void cmd_change_line(int number_line){
     current_line = number_line;
 }
 
-void cmd_up(char *args){}
-void cmd_down(){char *args;}
+void cmd_up(char *args){
+    /* Change current_line to head of file */
+    if (args[0] != '\0') {
+        int number = atoi(args);
+        current_line -= number;
+        return;
+    }
+
+    current_line--;
+}
+
+void cmd_down(char *args){
+    /* Change current_line to ground of file */
+    if (args[0] != '\0') {
+        int number = atoi(args);
+        current_line += number;
+        return;
+    }
+
+    current_line++;
+}
+
 void cmd_insert(char *args){}
 void cmd_append(char *args){}
 void cmd_change(char *args){}
@@ -70,6 +90,8 @@ void cmd_shell(char *args){}
 
 Command commands[] = {
     {'q', cmd_quit},
+    {'k', cmd_up},
+    {'j', cmd_down},
     {0, NULL}
 };
 
