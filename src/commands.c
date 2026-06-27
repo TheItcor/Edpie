@@ -31,10 +31,11 @@ void cmd_up(char *args){
     if (args[0] != '\0') {
         int number = atoi(args);
         current_line -= number;
-        return;
+    } else {
+        current_line--;
     }
 
-    current_line--;
+    if (current_line < 1) current_line = 1;
 }
 
 void cmd_down(char *args){
@@ -42,10 +43,11 @@ void cmd_down(char *args){
     if (args[0] != '\0') {
         int number = atoi(args);
         current_line += number;
-        return;
+    } else {
+        current_line++;
     }
 
-    current_line++;
+    if (current_line > line_count) current_line = line_count;
 }
 
 void cmd_insert(char *args){}
