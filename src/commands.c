@@ -86,7 +86,41 @@ void cmd_insert(char *args){
     line_count += count;
 }
 
-void cmd_append(char *args){}
+void cmd_append(char *args){
+    /* Input text after the current line */
+    short max_lines = 1024;
+    short max_line_len = 512;
+    char lines_input[max_lines][max_line_len];
+    int count = 0;
+
+    while (count < max_lines) {
+        if (fgets(lines_input[count], max_line_len, stdin) == NULL) {
+            break;
+        }
+
+        lines_input[count][strcspn(lines_input[count], "\n")] = '\0';
+
+        if (strcmp(lines_input[count], "a//") == 0) {
+            break;
+        }
+
+        count++;
+    }
+
+    int insert_pos = current_line;  // ← ИСПРАВЛЕНО: было current_line + 1
+
+    // Shifting existing lines
+    for (int i = line_count - 1; i >= insert_pos; i--) {
+        lines[i + count] = lines[i];
+    }
+
+    // Copy new lines
+    for (int i = 0; i < count; i++) {
+        lines[insert_pos + i] = strdup(lines_input[i]);
+    }
+
+    line_count += count;
+}
 void cmd_change(char *args){}
 void cmd_write(char *args){}
 void cmd_undo(){}
