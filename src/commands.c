@@ -150,6 +150,7 @@ void cmd_print(char *args){}
 void cmd_delete(char *args){}
 void cmd_shell(char *args){}
 void cmd_show_history(){}
+void cmd_help(){}
 
 Command commands[] = {
     {'q', cmd_quit},
