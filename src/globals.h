@@ -5,6 +5,7 @@
 extern int current_line;
 extern char *lines[10000];   // max quantity of lines
 extern int line_count;
+extern char *file_path;
 
 
 // Сonfig vars:

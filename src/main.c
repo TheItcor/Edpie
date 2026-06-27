@@ -21,7 +21,8 @@ Suggestions and corrections will be extremely welcome.
 
 int main(int argc, char *argv[]) {
     // argv[1] - path to file
-    read_the_file(argv[1]);
+    file_path = argv[1];
+    read_the_file(file_path);
 
     char *users_cmd;
     // Main loop

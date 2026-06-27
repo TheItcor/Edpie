@@ -2,6 +2,7 @@
 int current_line = 1;
 char *lines[10000];   // max quantity of lines
 int line_count = 0;
+char *file_path;
 
 
 // Сonfig vars:
