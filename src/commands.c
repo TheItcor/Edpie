@@ -1,3 +1,6 @@
+#define _POSIX_C_SOURCE 200809L
+#include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
 #include <ctype.h>
 #include "errors.h"
@@ -50,7 +53,39 @@ void cmd_down(char *args){
     if (current_line > line_count) current_line = line_count;
 }
 
-void cmd_insert(char *args){}
+void cmd_insert(char *args){
+    short max_lines = 1024;
+    short max_line_len = 512;
+    char lines_input[max_lines][max_line_len];
+    int count = 0;
+
+    while (count < max_lines) {
+        if (fgets(lines_input[count], max_line_len, stdin) == NULL) {
+            break;
+        }
+
+        lines_input[count][strcspn(lines_input[count], "\n")] = '\0';
+
+        if (strcmp(lines_input[count], "i//") == 0) {
+            break;
+        }
+
+        count++;
+    }
+
+    // Shifting existing lines
+    for (int i = line_count - 1; i >= current_line; i--) {
+        lines[i + count] = lines[i];
+    }
+
+    // Copy new lines
+    for (int i = 0; i < count; i++) {
+        lines[current_line + i] = strdup(lines_input[i]);
+    }
+
+    line_count += count;
+}
+
 void cmd_append(char *args){}
 void cmd_change(char *args){}
 void cmd_write(char *args){}
@@ -65,6 +100,7 @@ Command commands[] = {
     {'q', cmd_quit},
     {'k', cmd_up},
     {'j', cmd_down},
+    {'i', cmd_insert},
     {0, NULL}
 };
 
