@@ -54,6 +54,7 @@ void cmd_down(char *args){
 }
 
 void cmd_insert(char *args){
+    /* Input text before the current line */
     short max_lines = 1024;
     short max_line_len = 512;
     char lines_input[max_lines][max_line_len];
@@ -73,14 +74,16 @@ void cmd_insert(char *args){
         count++;
     }
 
+    int insert_pos = current_line - 1;  // ← ИСПРАВЛЕНО: индекс = номер - 1
+
     // Shifting existing lines
-    for (int i = line_count - 1; i >= current_line; i--) {
+    for (int i = line_count - 1; i >= insert_pos; i--) {
         lines[i + count] = lines[i];
     }
 
     // Copy new lines
     for (int i = 0; i < count; i++) {
-        lines[current_line + i] = strdup(lines_input[i]);
+        lines[insert_pos + i] = strdup(lines_input[i]);
     }
 
     line_count += count;
@@ -135,6 +138,7 @@ Command commands[] = {
     {'k', cmd_up},
     {'j', cmd_down},
     {'i', cmd_insert},
+    {'a', cmd_append},
     {0, NULL}
 };
 
