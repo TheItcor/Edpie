@@ -102,7 +102,7 @@ void show_above(int n) {
     if (limit < 0) limit = 0;
 
     for (int i = limit; i < idx; i++) {
-        printf("%d: %s\n", i + 1, lines[i]);
+        printf("%d %s\n", i + 1, lines[i]);
     }
 }
 
