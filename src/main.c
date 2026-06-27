@@ -156,7 +156,6 @@ void read_the_file(char *path) {
 
 int main(int argc, char *argv[]) {
     // argv[1] - path to file
-    argv[1] = "tests/case1.json";
     read_the_file(argv[1]);
 
     char *users_cmd;
