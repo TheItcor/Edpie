@@ -130,7 +130,20 @@ void cmd_change(char *args){
     lines[current_line - 1] = strdup(args);
 }
 
-void cmd_write(char *args){}
+void cmd_write(char *args){
+    FILE *file = fopen(file_path, "w");
+    if (!file) {
+        printf("Cannot open file\n");
+        return;
+    }
+
+    for (int i = 0; i < line_count; i++) {
+        fprintf(file, "%s\n", lines[i]);
+    }
+
+    fclose(file);
+}
+
 void cmd_undo(){}
 void cmd_redo(){}
 void cmd_print(char *args){}
@@ -145,6 +158,7 @@ Command commands[] = {
     {'i', cmd_insert},
     {'a', cmd_append},
     {'c', cmd_change},
+    {'w', cmd_write},
     {0, NULL}
 };
 
