@@ -133,7 +133,7 @@ void cmd_change(char *args){
 void cmd_write(char *args){
     FILE *file = fopen(file_path, "w");
     if (!file) {
-        printf("Cannot open file\n");
+        err_cannot_open_file(file_path);
         return;
     }
 

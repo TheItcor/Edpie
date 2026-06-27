@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "globals.h"
+#include "errors.h"
 
 
 char* user_input() {
@@ -60,7 +61,7 @@ void read_the_file(char *path) {
 
     // if fopen == NULL, then no rights or file doesn't exists
     if (!f) {
-        fprintf(stderr, "[ERR]: Cannot open %s\n", path);
+        err_cannot_open_file(path);
         return;
     }
 

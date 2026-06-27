@@ -7,3 +7,7 @@ void err_unknown_cmd(){
 void err_unknown_line(){
     fprintf(stderr, "[ERR] There is no such line. \n");
 }
+
+void err_cannot_open_file(char *path){
+    fprintf(stderr, "[ERR]: Cannot open %s\n", path);
+}
