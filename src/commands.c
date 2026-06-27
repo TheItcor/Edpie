@@ -124,7 +124,11 @@ void cmd_append(char *args){
 
     line_count += count;
 }
-void cmd_change(char *args){}
+
+void cmd_change(char *args){
+    lines[current_line-1] = args;
+}
+
 void cmd_write(char *args){}
 void cmd_undo(){}
 void cmd_redo(){}
@@ -139,6 +143,7 @@ Command commands[] = {
     {'j', cmd_down},
     {'i', cmd_insert},
     {'a', cmd_append},
+    {'c', cmd_change},
     {0, NULL}
 };
 
