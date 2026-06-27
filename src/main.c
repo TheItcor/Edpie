@@ -3,7 +3,7 @@
 Edpie - a tiny linear interactive editor with friendly cli.
 "easy as pie."
 
-Version:         0.2 "Confucius"
+Version:         0.3 "Buddha"
 Started:         26.06.2026
 
 Author:          Itcor (TheItcor)
