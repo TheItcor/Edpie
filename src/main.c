@@ -46,6 +46,16 @@ void cmd_quit(){
     exit(0);
 }
 
+void cmd_change_line(int number_line){
+    /* Change current_line */
+    if (number_line > line_count || number_line <= 0) {
+        err_unknown_line();
+        return;
+    }
+
+    current_line = number_line;
+}
+
 void cmd_up(char *args){}
 void cmd_down(){char *args;}
 void cmd_insert(char *args){}
@@ -65,6 +75,12 @@ Command commands[] = {
 
 
 void execute_cmd(char *input) {
+    if (isdigit(input[0])) {
+        int number_line = atoi(input);
+        cmd_change_line(number_line);
+        return;
+    }
+
     char cmd = tolower((unsigned char)input[0]); // register doesn't matter
     char *args = input + 1;
 
