@@ -161,11 +161,16 @@ void cmd_help(){
 
 }
 
+void cmd_shell(char *args){
+    /* Execute shell commands*/
+    system(args);
+
+}
+
 void cmd_undo(){}
 void cmd_redo(){}
 void cmd_print(char *args){}
 void cmd_delete(char *args){}
-void cmd_shell(char *args){}
 void cmd_show_history(){}
 
 Command commands[] = {
@@ -177,6 +182,7 @@ Command commands[] = {
     {'c', cmd_change},
     {'w', cmd_write},
     {'h', cmd_help},
+    {'!', cmd_shell},
     {0, NULL}
 };
 
