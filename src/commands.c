@@ -145,6 +145,7 @@ void cmd_write(char *args){
 }
 
 void cmd_help(){
+    /* Prints all commands in Edpie*/
     printf(
         "Edpie - commands:\n"
         "{arg} - argument for command\n"
