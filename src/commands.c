@@ -74,7 +74,7 @@ void cmd_insert(char *args){
         count++;
     }
 
-    int insert_pos = current_line - 1;  // ← ИСПРАВЛЕНО: индекс = номер - 1
+    int insert_pos = current_line - 1;
 
     // Shifting existing lines
     for (int i = line_count - 1; i >= insert_pos; i--) {
@@ -110,7 +110,7 @@ void cmd_append(char *args){
         count++;
     }
 
-    int insert_pos = current_line;  // ← ИСПРАВЛЕНО: было current_line + 1
+    int insert_pos = current_line;
 
     // Shifting existing lines
     for (int i = line_count - 1; i >= insert_pos; i--) {
@@ -144,13 +144,29 @@ void cmd_write(char *args){
     fclose(file);
 }
 
+void cmd_help(){
+    printf(
+        "Edpie - commands:\n"
+        "{arg} - argument for command\n"
+        "{*arg} - optional argument\n\n"
+        "q - quit\n"
+        "w - write in file\n"
+        "{num} - jump on line №{num}\n"
+        "j{*num} - jump {num} lines down\n"
+        "k{*num} - jump {num} lines up\n"
+        "c {text} - change current line\n"
+        "i - insert text. After entering, write \"i\\\\\" on separate line\n"
+        "a - append text. After entering, write \"a\\\\\" on separate line\n\n"
+    );
+
+}
+
 void cmd_undo(){}
 void cmd_redo(){}
 void cmd_print(char *args){}
 void cmd_delete(char *args){}
 void cmd_shell(char *args){}
 void cmd_show_history(){}
-void cmd_help(){}
 
 Command commands[] = {
     {'q', cmd_quit},
@@ -160,6 +176,7 @@ Command commands[] = {
     {'a', cmd_append},
     {'c', cmd_change},
     {'w', cmd_write},
+    {'h', cmd_help},
     {0, NULL}
 };
 
