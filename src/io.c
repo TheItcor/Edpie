@@ -4,6 +4,8 @@
 #include "globals.h"
 #include "errors.h"
 
+#define HL_START "\033[7m"
+#define HL_END   "\033[0m"
 
 char* user_input() {
     /* User's input */
@@ -47,7 +49,7 @@ void show_below(int n) {
 void line_output(int current_line) {
     /* Function for output some lines */
     show_above(side_lines);
-    printf("%d %s \n", current_line, lines[current_line - 1]); // current line
+    printf(HL_START "%d" HL_END " %s \n", current_line, lines[current_line - 1]); // current line
     show_below(side_lines);
     printf("\n");
 }
