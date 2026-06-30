@@ -158,7 +158,8 @@ void cmd_help(){
         "k{*num} - jump {num} lines up\n"
         "c {text} - change current line\n"
         "i - insert text. After entering, write \"i\\\\\" on separate line\n"
-        "a - append text. After entering, write \"a\\\\\" on separate line\n\n"
+        "a - append text. After entering, write \"a\\\\\" on separate line\n"
+        "p{*num} - print lines.\n\n"
     );
 
 }
