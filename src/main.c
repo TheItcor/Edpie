@@ -27,7 +27,7 @@ int main(int argc, char *argv[]) {
     char *users_cmd;
     // Main loop
     for (;;) {
-        line_output(current_line);
+        if (print_default == 1) line_output(current_line);
 
         users_cmd = user_input();
         execute_cmd(users_cmd);

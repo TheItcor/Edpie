@@ -5,6 +5,7 @@
 #include <ctype.h>
 #include "errors.h"
 #include "globals.h"
+#include "io.h"
 
 // Command structure
 typedef struct {
@@ -165,12 +166,15 @@ void cmd_help(){
 void cmd_shell(char *args){
     /* Execute shell commands*/
     system(args);
+}
 
+void cmd_print(char *args){
+    /* Prints lines from file. Needs if print_default = 0 */
+    line_output(current_line);
 }
 
 void cmd_undo(){}
 void cmd_redo(){}
-void cmd_print(char *args){}
 void cmd_delete(char *args){}
 void cmd_show_history(){}
 
@@ -184,6 +188,7 @@ Command commands[] = {
     {'w', cmd_write},
     {'h', cmd_help},
     {'!', cmd_shell},
+    {'p', cmd_print},
     {0, NULL}
 };
 
