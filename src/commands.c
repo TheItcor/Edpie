@@ -170,7 +170,14 @@ void cmd_shell(char *args){
 
 void cmd_print(char *args){
     /* Prints lines from file. Needs if print_default = 0 */
-    line_output(current_line);
+
+    if (args[0] != '\0') {
+        int number = atoi(args);
+        if (number <= 0) number = 1; // to stay within the limits
+        line_output(number);
+    } else {
+        line_output(current_line);
+    }
 }
 
 void cmd_undo(){}
