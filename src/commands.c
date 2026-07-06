@@ -160,6 +160,7 @@ void cmd_help(){
         "{*arg} - optional argument\n\n"
         "q - quit\n"
         "w - write in file\n"
+        "wq - write in file & quit\n"
         "{num} - jump on line №{num}\n"
         "j{*num} - jump {num} lines down\n"
         "k{*num} - jump {num} lines up\n"
