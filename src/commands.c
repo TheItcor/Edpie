@@ -143,6 +143,10 @@ void cmd_write(char *args){
     }
 
     fclose(file);
+
+    if (args[0] == 'q') {
+        cmd_quit();
+    }
 }
 
 void cmd_help(){
