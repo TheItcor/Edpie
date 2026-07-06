@@ -9,7 +9,7 @@ Started:         26.06.2026
 Author:          Itcor (TheItcor)
 License:         BSD-3-Clause
 Main repository: codeberg.org/Itcor/Edpie
-Github-mirror:   github.com/TheItcor/
+Github-mirror:   github.com/TheItcor/Edpie
 
 Written from scratch in C (musl).
 Suggestions and corrections will be extremely welcome.
