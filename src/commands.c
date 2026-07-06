@@ -212,9 +212,41 @@ void cmd_print(char *args){
     }
 }
 
+void cmd_delete(char *args){
+    /* Deletes line */
+    if (args[0] != '\0') {
+        int number = atoi(args);
+        if (number <= 0) number = 1; // to stay within the limits
+        current_line = number;
+    }
+
+    if (line_count == 0) {
+        err_unknown_line();
+        return;
+    }
+
+    int target = current_line;
+
+    if (args[0] != '\0') {
+        target = atoi(args);
+        if (target <= 0 || target > line_count) {
+            err_unknown_line();
+            return;
+        }
+    }
+
+    int idx = target - 1;  // 0-based
+
+    free(lines[idx]);
+    memmove(&lines[idx], &lines[idx + 1],
+    (line_count - idx - 1) * sizeof(char*));
+    line_count--;
+
+    if (current_line > line_count) current_line = line_count;
+}
+
 void cmd_undo(){}
 void cmd_redo(){}
-void cmd_delete(char *args){}
 void cmd_show_history(){}
 
 Command commands[] = {
@@ -228,6 +260,7 @@ Command commands[] = {
     {'h', cmd_help},
     {'!', cmd_shell},
     {'p', cmd_print},
+    {'d', cmd_delete},
     {0, NULL}
 };
 
