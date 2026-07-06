@@ -7,8 +7,8 @@ Version:         0.4 "Thales of Miletus"
 Started:         26.06.2026
 
 Author:          Itcor (TheItcor)
-License:
-Main repository: codeberg.org/Itcor/edpie
+License:         BSD-3-Clause
+Main repository: codeberg.org/Itcor/Edpie
 Github-mirror:   github.com/TheItcor/
 
 Written from scratch in C (musl).

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Itcor (TheItcor)
+// SPDX-License-Identifier: BSD-3-Clause
+
 #ifndef GLOBALS_H
 #define GLOBALS_H
 

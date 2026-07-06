@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Itcor (TheItcor)
+# SPDX-License-Identifier: BSD-3-Clause
+
 CC     = musl-gcc
 CFLAGS = -std=c17 -static -Iinclude
 TARGET = edpie

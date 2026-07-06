@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Itcor (TheItcor)
+// SPDX-License-Identifier: BSD-3-Clause
+
 #include <stdio.h>
 
 void err_unknown_cmd(){

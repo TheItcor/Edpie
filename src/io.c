@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Itcor (TheItcor)
+// SPDX-License-Identifier: BSD-3-Clause
+
 #define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
 #include <string.h>

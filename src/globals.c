@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Itcor (TheItcor)
+// SPDX-License-Identifier: BSD-3-Clause
+
 // Global vars:
 int current_line = 1;
 char *lines[10000];   // max quantity of lines
