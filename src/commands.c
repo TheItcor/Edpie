@@ -59,6 +59,13 @@ void cmd_down(char *args){
 
 void cmd_insert(char *args){
     /* Input text before the current line */
+
+    if (args[0] != '\0') {
+        int number = atoi(args);
+        if (number <= 0) number = 1; // to stay within the limits
+        current_line = number;
+    }
+
     short max_lines = 1024;
     short max_line_len = 512;
     char lines_input[max_lines][max_line_len];
@@ -95,6 +102,13 @@ void cmd_insert(char *args){
 
 void cmd_append(char *args){
     /* Input text after the current line */
+
+    if (args[0] != '\0') {
+        int number = atoi(args);
+        if (number <= 0) number = 1; // to stay within the limits
+        current_line = number;
+    }
+
     short max_lines = 1024;
     short max_line_len = 512;
     char lines_input[max_lines][max_line_len];
@@ -130,6 +144,15 @@ void cmd_append(char *args){
 }
 
 void cmd_change(char *args){
+//    if (args[0] != '\0') {
+//        int number = atoi(args);
+//        if (number <= 0) {
+//            err_unknown_line();
+//            return;
+//        } // to stay within the limits
+//        current_line = number;
+//    }
+
     free(lines[current_line - 1]);
     lines[current_line - 1] = strdup(args);
 }
